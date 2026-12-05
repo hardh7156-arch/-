@@ -196,3 +196,9 @@ jobs:
           iX2B6Uh4QolP5UQUygvv9bQCfBWPb1Qkzo9AANogDdREAX4SCI9z1ZR1mR/sKOdxkXYIJoHaMc6t+yRivi8VRUJyUzYykptyYKLs
           dJQezgjek/GeoG0XbNJGEu44lBMKbsGP4KVgGi5Si0r5fFGP3sStQsENbCgoxo6J+svDd20OPkQSktFFO4TSUq21+9sIJ9KG7qlb
           HBqPuIe8JOZbCBBMlAKWfPfwo9Iespjh6qjs890wqFyI9ilf51E2Ne6DiLNn50CwBpXLADcc2tOC
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+        
