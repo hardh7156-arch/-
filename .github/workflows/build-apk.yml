@@ -14,11 +14,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Unzip project
+      - name: Unzip project (newest zip)
         run: |
-          if [ -f salah-fixed.zip ]; then unzip -o salah-fixed.zip; fi
-          ls -la
+          best=""; bt=0
+          for f in *.zip; do
+            [ -f "$f" ] || continue
+            t=$(git log -1 --format=%ct -- "$f")
+            if [ "${t:-0}" -gt "$bt" ]; then bt=$t; best="$f"; fi
+          done
+          if [ -z "$best" ]; then echo "No zip file found in repo root"; exit 1; fi
+          echo "Using: $best"
+          unzip -o "$best"
+          ls -la tool
 
       - uses: actions/setup-java@v4
         with:
@@ -49,3 +59,9 @@ jobs:
           name: ci-logs
           path: ci_logs/
           if-no-files-found: ignore
+
+      - name: Publish Release
+        if: success() && startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/app/outputs/flutter-apk/app-release.apk
